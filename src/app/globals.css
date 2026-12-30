@@ -1,26 +1,139 @@
+
 @import "tailwindcss";
 
+/* ==============================
+   Global Theme
+============================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fff7f8;
+  --foreground: #3d2630;
+  --primary: #ec4899;
+  --secondary: #a855f7;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
 }
 
 body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ==============================
+   Selection
+============================== */
+
+::selection {
+  background: #f9a8d4;
+  color: #ffffff;
+}
+
+/* ==============================
+   Scrollbar
+============================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fff1f2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    to bottom,
+    #f472b6,
+    #c084fc
+  );
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ec4899;
+}
+
+/* ==============================
+   Buttons
+============================== */
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Accessible keyboard focus */
+button:focus-visible {
+  outline: 3px solid #c084fc;
+  outline-offset: 4px;
+}
+
+/* ==============================
+   Images
+============================== */
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ==============================
+   Smooth Transitions
+============================== */
+
+button,
+a {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* ==============================
+   Mobile Optimization
+============================== */
+
+@media (max-width: 640px) {
+  body {
+    font-size: 15px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+}
+
+/* ==============================
+   Reduced Motion Accessibility
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
